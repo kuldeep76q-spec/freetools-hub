@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Free online text tools in Hindi and English. Word counter, case converter and text cleaner.">
+<title>FreeTools Hub — मुफ्त ऑनलाइन टूल्स</title>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--ink:#172033;--muted:#64748b;--brand:#4f46e5;--line:#e5eaf2}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(120deg,#312e81,#4f46e5);color:white;padding:28px 18px 34px}
+.wrap{max-width:980px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:16px}.logo{font-size:21px;font-weight:800}.tag{font-size:13px;opacity:.85}
+h1{font-size:clamp(27px,5vw,42px);margin:28px 0 8px}.sub{margin:0;color:#e0e7ff;line-height:1.6}
+main{max-width:980px;margin:-16px auto 40px;padding:0 16px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+button{border:0;border-radius:10px;padding:11px 15px;font:inherit;font-weight:650;cursor:pointer;background:#eef2ff;color:#3730a3}
+button.active,button.primary{background:var(--brand);color:white}button:focus-visible,textarea:focus-visible{outline:3px solid #a5b4fc;outline-offset:2px}
+.panel,.toolcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 8px 25px #1e293b08}
+.panel h2{margin:0 0 6px;font-size:22px}.hint{color:var(--muted);margin:0 0 16px;font-size:14px}
+textarea{width:100%;min-height:190px;resize:vertical;border:1px solid #cbd5e1;border-radius:12px;padding:14px;font:inherit;line-height:1.55;color:var(--ink);background:#fff}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.stat{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}.stat strong{display:block;font-size:23px}.stat span{font-size:12px;color:var(--muted)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.note{font-size:12px;color:var(--muted);margin-top:18px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:22px}
+@media(max-width:560px){.stats{grid-template-columns:1fr 1fr}.panel{padding:15px}.top{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top"><div class="logo">⚡ FreeTools Hub</div><div class="tag">100% मुफ्त • आसान • तेज़</div></div>
+  <h1>आपके रोज़ के काम के<br>मुफ्त ऑनलाइन टूल्स</h1>
+  <p class="sub">टेक्स्ट से जुड़े काम अब कुछ सेकंड में करें। कोई साइन-अप नहीं।</p>
+</div></header>
+<main>
+  <nav class="tabs" aria-label="Tools">
+    <button class="active" data-tool="counter">Word Counter</button>
+    <button data-tool="case">Case Converter</button>
+    <button data-tool="clean">Text Cleaner</button>
+  </nav>
+  <section class="panel" id="counter">
+    <h2>Word & Character Counter</h2><p class="hint">अपना टेक्स्ट नीचे लिखें या पेस्ट करें। गिनती अपने-आप अपडेट होगी।</p>
+    <textarea id="text" placeholder="यहाँ अपना टेक्स्ट लिखें..."></textarea>
+    <div class="stats">
+      <div class="stat"><strong id="words">0</strong><span>Words / शब्द</span></div>
+      <div class="stat"><strong id="chars">0</strong><span>Characters / अक्षर</span></div>
+      <div class="stat"><strong id="sentences">0</strong><span>Sentences / वाक्य</span></div>
+    </div>
+    <div class="actions"><button class="primary" id="copy">टेक्स्ट कॉपी करें</button><button id="clear">साफ़ करें</button></div>
+  </section>
+  <section class="panel" id="case" hidden>
+    <h2>Case Converter</h2><p class="hint">English text को UPPERCASE, lowercase या Title Case में बदलें।</p>
+    <textarea id="caseText" placeholder="Type or paste English text here..."></textarea>
+    <div class="actions"><button class="primary" data-case="upper">UPPERCASE</button><button data-case="lower">lowercase</button><button data-case="title">Title Case</button><button id="copyCase">कॉपी करें</button></div>
+  </section>
+  <section class="panel" id="clean" hidden>
+    <h2>Text Cleaner</h2><p class="hint">Extra spaces हटाएँ और हर लाइन को साफ़ करें।</p>
+    <textarea id="cleanText" placeholder="अपना टेक्स्ट यहाँ पेस्ट करें..."></textarea>
+    <div class="actions"><button class="primary" id="trim">Extra spaces हटाएँ</button><button id="lines">खाली लाइनें हटाएँ</button><button id="copyClean">कॉपी करें</button></div>
+  </section>
+  <p class="note">आपका टेक्स्ट इसी ब्राउज़र में प्रोसेस होता है; इस पेज में कोई सर्वर अपलोड सुविधा नहीं है।</p>
+</main>
+<footer>© 2026 FreeTools Hub · Made to make everyday tasks easier</footer>
+<script>
+const $=id=>document.getElementById(id);
+const text=$('text');
+function update(){const v=text.value;const words=v.trim()?v.trim().split(/\s+/u).length:0;$('words').textContent=words;$('chars').textContent=[...v].length;$('sentences').textContent=(v.match(/[.!?।]+/g)||[]).length}
+text.addEventListener('input',update);
+$('copy').onclick=()=>copy(text.value);
+$('clear').onclick=()=>{text.value='';update();text.focus()};
+function copy(v){if(!v){alert('पहले टेक्स्ट लिखें।');return}navigator.clipboard?.writeText(v).then(()=>alert('कॉपी हो गया!')).catch(()=>alert('कॉपी नहीं हो पाया। टेक्स्ट चुनकर कॉपी करें।'))}
+document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tool]').forEach(x=>x.classList.toggle('active',x===b));['counter','case','clean'].forEach(id=>$(id).hidden=id!==b.dataset.tool)});
+document.querySelectorAll('[data-case]').forEach(b=>b.onclick=()=>{let v=$('caseText').value;if(b.dataset.case==='upper')v=v.toUpperCase();if(b.dataset.case==='lower')v=v.toLowerCase();if(b.dataset.case==='title')v=v.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());$('caseText').value=v});
+$('copyCase').onclick=() => copy($('caseText').value);
+$('trim').onclick=()=>{$('cleanText').value=$('cleanText').value.split('\n').map(x=>x.replace(/\s+/g,' ').trim()).join('\n').trim()};
+$('lines').onclick=()=>{$('cleanText').value=$('cleanText').value.split('\n').map(x=>x.trim()).filter(Boolean).join('\n')};
+$('copyClean').onclick=()=>copy($('cleanText').value);
+</script>
+</body></html>
