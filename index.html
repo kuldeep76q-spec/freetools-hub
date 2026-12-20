@@ -1,76 +1,81 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Free online text tools in Hindi and English. Word counter, case converter and text cleaner.">
-<title>FreeTools Hub — मुफ्त ऑनलाइन टूल्स</title>
+<meta name="theme-color" content="#1258c8">
+<meta name="description" content="FreeTools-Hub offers free online tools: word counter, text converter, image compressor, QR code generator and age calculator.">
+<title>FreeTools-Hub | Free Online Tools</title>
 <style>
-:root{--bg:#f5f7fb;--card:#fff;--ink:#172033;--muted:#64748b;--brand:#4f46e5;--line:#e5eaf2}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
-header{background:linear-gradient(120deg,#312e81,#4f46e5);color:white;padding:28px 18px 34px}
-.wrap{max-width:980px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:16px}.logo{font-size:21px;font-weight:800}.tag{font-size:13px;opacity:.85}
-h1{font-size:clamp(27px,5vw,42px);margin:28px 0 8px}.sub{margin:0;color:#e0e7ff;line-height:1.6}
-main{max-width:980px;margin:-16px auto 40px;padding:0 16px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-button{border:0;border-radius:10px;padding:11px 15px;font:inherit;font-weight:650;cursor:pointer;background:#eef2ff;color:#3730a3}
-button.active,button.primary{background:var(--brand);color:white}button:focus-visible,textarea:focus-visible{outline:3px solid #a5b4fc;outline-offset:2px}
-.panel,.toolcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 8px 25px #1e293b08}
-.panel h2{margin:0 0 6px;font-size:22px}.hint{color:var(--muted);margin:0 0 16px;font-size:14px}
-textarea{width:100%;min-height:190px;resize:vertical;border:1px solid #cbd5e1;border-radius:12px;padding:14px;font:inherit;line-height:1.55;color:var(--ink);background:#fff}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.stat{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}.stat strong{display:block;font-size:23px}.stat span{font-size:12px;color:var(--muted)}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.note{font-size:12px;color:var(--muted);margin-top:18px}
-footer{text-align:center;color:var(--muted);font-size:13px;padding:22px}
-@media(max-width:560px){.stats{grid-template-columns:1fr 1fr}.panel{padding:15px}.top{align-items:flex-start;flex-direction:column}}
+:root{--blue:#1558c9;--blue2:#2878ed;--navy:#102a56;--ink:#172b4d;--muted:#64748b;--bg:#f3f7ff;--card:#fff;--line:#e3ebf7;--soft:#eaf2ff;--shadow:0 12px 35px rgba(25,75,145,.09)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,textarea{font:inherit}button{cursor:pointer}
+.container{width:min(1120px,calc(100% - 32px));margin:auto}
+header{background:linear-gradient(125deg,#0d347c,#1763d4 60%,#5aa2ff);color:#fff;padding:22px 0 72px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{font-size:23px;font-weight:850;letter-spacing:-.6px}.brand span{color:#b9d8ff}.navright{display:flex;align-items:center;gap:10px}
+.lang{border:1px solid #ffffff66;background:#ffffff18;color:white;border-radius:11px;padding:9px 13px;font-weight:700}
+.hero{padding:55px 0 10px;text-align:center}.eyebrow{display:inline-block;background:#ffffff20;border:1px solid #ffffff45;border-radius:99px;padding:7px 13px;font-size:13px;font-weight:700}
+h1{font-size:clamp(32px,5vw,55px);line-height:1.08;letter-spacing:-1.7px;margin:18px 0 13px}.hero p{max-width:680px;margin:0 auto;color:#e3efff;line-height:1.7;font-size:17px}
+.searchwrap{max-width:650px;margin:26px auto 0;display:flex;background:#fff;border-radius:15px;padding:6px;box-shadow:0 14px 35px #082b6540}.searchwrap input{border:0;outline:0;flex:1;min-width:0;padding:12px 14px;color:var(--ink)}.searchwrap button,.primary{border:0;background:var(--blue);color:#fff;padding:12px 18px;border-radius:11px;font-weight:750}
+main{margin-top:-35px;padding-bottom:48px}.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:27px}.trust div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px;text-align:center;box-shadow:var(--shadow);font-size:14px;font-weight:700}.trust b{display:block;color:var(--blue);font-size:20px;margin-bottom:3px}
+.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:28px 0 15px}.sectionhead h2{margin:0;font-size:25px;letter-spacing:-.5px}.sectionhead p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.toolcard{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:19px;box-shadow:var(--shadow);transition:.18s;cursor:pointer}.toolcard:hover{transform:translateY(-3px);border-color:#b8d2ff}.toolicon{width:43px;height:43px;border-radius:13px;background:var(--soft);display:grid;place-items:center;font-size:22px;margin-bottom:13px}.toolcard h3{margin:0 0 6px;font-size:17px}.toolcard p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}.toolcard .open{margin-top:14px;color:var(--blue);font-size:13px;font-weight:800}
+.workspace{display:none;background:#fff;border:1px solid var(--line);border-radius:19px;padding:22px;margin-top:22px;box-shadow:var(--shadow)}.workspace.show{display:block}.worktop{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.worktop h2{margin:0;font-size:22px}.close{background:#edf3fc;border:0;color:var(--ink);border-radius:9px;padding:8px 12px}
+label{display:block;font-size:13px;font-weight:750;margin:12px 0 7px}textarea,input[type=text],input[type=date]{width:100%;border:1px solid #d5e0ef;border-radius:11px;padding:12px;color:var(--ink);background:#fff;outline-color:#82b2ff}textarea{min-height:145px;resize:vertical;line-height:1.55}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.actions button,.secondary{border:0;background:#eaf2ff;color:#164da4;padding:10px 13px;border-radius:10px;font-weight:700}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}.stat{background:#f5f8fe;border:1px solid var(--line);border-radius:11px;padding:12px;text-align:center}.stat strong{display:block;font-size:23px;color:var(--blue)}.stat span{font-size:12px;color:var(--muted)}
+.result{margin-top:13px;padding:12px;border-radius:11px;background:#f3f7ff;color:#164da4;line-height:1.6;overflow-wrap:anywhere}.hint{color:var(--muted);font-size:13px;line-height:1.5}.preview{max-width:100%;max-height:260px;display:block;margin-top:14px;border-radius:12px}
+footer{padding:27px 0 35px;text-align:center;color:var(--muted);font-size:13px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.trust{grid-template-columns:1fr}.hero{padding-top:39px}.sectionhead{align-items:start;flex-direction:column}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.brand{font-size:20px}.workspace{padding:15px}.stats{grid-template-columns:1fr 1fr}.searchwrap button{padding:11px 12px}}
 </style>
 </head>
 <body>
-<header><div class="wrap">
-  <div class="top"><div class="logo">⚡ FreeTools Hub</div><div class="tag">100% मुफ्त • आसान • तेज़</div></div>
-  <h1>आपके रोज़ के काम के<br>मुफ्त ऑनलाइन टूल्स</h1>
-  <p class="sub">टेक्स्ट से जुड़े काम अब कुछ सेकंड में करें। कोई साइन-अप नहीं।</p>
+<header><div class="container">
+ <nav class="nav"><div class="brand">⚡ FreeTools<span>-Hub</span></div><div class="navright"><button class="lang" id="langBtn">हिंदी</button></div></nav>
+ <section class="hero"><span class="eyebrow" data-en="✦ Free • Simple • Useful" data-hi="✦ मुफ्त • आसान • उपयोगी">✦ Free • Simple • Useful</span>
+ <h1 data-en="Everyday tools, all in one place." data-hi="रोज़मर्रा के काम के टूल्स, एक ही जगह।">Everyday tools, all in one place.</h1>
+ <p data-en="Work smarter with free online tools. No account needed. Your text and images are processed in your browser wherever possible." data-hi="मुफ्त ऑनलाइन टूल्स से अपना काम आसान बनाएं। अकाउंट की जरूरत नहीं। जहाँ संभव हो, आपका टेक्स्ट और फोटो आपके ब्राउज़र में ही प्रोसेस होते हैं।">Work smarter with free online tools. No account needed. Your text and images are processed in your browser wherever possible.</p>
+ <div class="searchwrap"><input id="search" type="text" placeholder="Search a tool..." aria-label="Search tools"><button id="searchBtn" data-en="Search" data-hi="खोजें">Search</button></div>
+ </section>
 </div></header>
-<main>
-  <nav class="tabs" aria-label="Tools">
-    <button class="active" data-tool="counter">Word Counter</button>
-    <button data-tool="case">Case Converter</button>
-    <button data-tool="clean">Text Cleaner</button>
-  </nav>
-  <section class="panel" id="counter">
-    <h2>Word & Character Counter</h2><p class="hint">अपना टेक्स्ट नीचे लिखें या पेस्ट करें। गिनती अपने-आप अपडेट होगी।</p>
-    <textarea id="text" placeholder="यहाँ अपना टेक्स्ट लिखें..."></textarea>
-    <div class="stats">
-      <div class="stat"><strong id="words">0</strong><span>Words / शब्द</span></div>
-      <div class="stat"><strong id="chars">0</strong><span>Characters / अक्षर</span></div>
-      <div class="stat"><strong id="sentences">0</strong><span>Sentences / वाक्य</span></div>
-    </div>
-    <div class="actions"><button class="primary" id="copy">टेक्स्ट कॉपी करें</button><button id="clear">साफ़ करें</button></div>
-  </section>
-  <section class="panel" id="case" hidden>
-    <h2>Case Converter</h2><p class="hint">English text को UPPERCASE, lowercase या Title Case में बदलें।</p>
-    <textarea id="caseText" placeholder="Type or paste English text here..."></textarea>
-    <div class="actions"><button class="primary" data-case="upper">UPPERCASE</button><button data-case="lower">lowercase</button><button data-case="title">Title Case</button><button id="copyCase">कॉपी करें</button></div>
-  </section>
-  <section class="panel" id="clean" hidden>
-    <h2>Text Cleaner</h2><p class="hint">Extra spaces हटाएँ और हर लाइन को साफ़ करें।</p>
-    <textarea id="cleanText" placeholder="अपना टेक्स्ट यहाँ पेस्ट करें..."></textarea>
-    <div class="actions"><button class="primary" id="trim">Extra spaces हटाएँ</button><button id="lines">खाली लाइनें हटाएँ</button><button id="copyClean">कॉपी करें</button></div>
-  </section>
-  <p class="note">आपका टेक्स्ट इसी ब्राउज़र में प्रोसेस होता है; इस पेज में कोई सर्वर अपलोड सुविधा नहीं है।</p>
+<main class="container">
+ <div class="trust"><div><b>100% Free</b><span data-en="No subscription" data-hi="कोई सब्सक्रिप्शन नहीं">No subscription</span></div><div><b>No Sign-up</b><span data-en="Start instantly" data-hi="तुरंत इस्तेमाल करें">Start instantly</span></div><div><b>Mobile Friendly</b><span data-en="Works on phone & PC" data-hi="मोबाइल और कंप्यूटर पर">Works on phone & PC</span></div></div>
+ <div class="sectionhead"><div><h2 data-en="Explore free tools" data-hi="मुफ्त टूल्स देखें">Explore free tools</h2><p data-en="Choose a tool and get your task done in seconds." data-hi="कोई टूल चुनें और अपना काम कुछ सेकंड में करें।">Choose a tool and get your task done in seconds.</p></div></div>
+ <div class="grid" id="toolGrid">
+  <article class="toolcard" data-open="counter" data-key="word character counter शब्द अक्षर गिनती"><div class="toolicon">🔢</div><h3 data-en="Word & Character Counter" data-hi="शब्द और अक्षर गिनें">Word & Character Counter</h3><p data-en="Count words, characters and sentences instantly." data-hi="शब्द, अक्षर और वाक्यों की तुरंत गिनती करें।">Count words, characters and sentences instantly.</p><div class="open" data-en="Open tool →" data-hi="टूल खोलें →">Open tool →</div></article>
+  <article class="toolcard" data-open="case" data-key="case converter uppercase lowercase text converter"><div class="toolicon">🔠</div><h3 data-en="Case Converter" data-hi="टेक्स्ट केस बदलें">Case Converter</h3><p data-en="Convert text to UPPERCASE, lowercase or Title Case." data-hi="टेक्स्ट को बड़े, छोटे या टाइटल अक्षरों में बदलें।">Convert text to UPPERCASE, lowercase or Title Case.</p><div class="open" data-en="Open tool →" data-hi="टूल खोलें →">Open tool →</div></article>
+  <article class="toolcard" data-open="clean" data-key="text cleaner remove spaces blank lines"><div class="toolicon">🧹</div><h3 data-en="Text Cleaner" data-hi="टेक्स्ट साफ़ करें">Text Cleaner</h3><p data-en="Remove extra spaces and blank lines from text." data-hi="टेक्स्ट से अतिरिक्त स्पेस और खाली लाइनें हटाएँ।">Remove extra spaces and blank lines from text.</p><div class="open" data-en="Open tool →" data-hi="टूल खोलें →">Open tool →</div></article>
+  <article class="toolcard" data-open="age" data-key="age calculator date of birth उम्र कैलकुलेटर"><div class="toolicon">🎂</div><h3 data-en="Age Calculator" data-hi="उम्र कैलकुलेटर">Age Calculator</h3><p data-en="Calculate your age in years, months and days." data-hi="अपनी उम्र साल, महीने और दिनों में जानें।">Calculate your age in years, months and days.</p><div class="open" data-en="Open tool →" data-hi="टूल खोलें →">Open tool →</div></article>
+  <article class="toolcard" data-open="compress" data-key="image compressor photo resize reduce image size"><div class="toolicon">🖼️</div><h3 data-en="Image Compressor" data-hi="फोटो का साइज कम करें">Image Compressor</h3><p data-en="Reduce image file size in your browser." data-hi="अपने ब्राउज़र में फोटो का फाइल साइज कम करें।">Reduce image file size in your browser.</p><div class="open" data-en="Open tool →" data-hi="टूल खोलें →">Open tool →</div></article>
+  <article class="toolcard" data-open="qr" data-key="qr code generator create qr code"><div class="toolicon">▦</div><h3 data-en="QR Code Generator" data-hi="QR कोड बनाएँ">QR Code Generator</h3><p data-en="Create a QR code for a link or short text." data-hi="किसी लिंक या छोटे टेक्स्ट का QR कोड बनाएँ।">Create a QR code for a link or short text.</p><div class="open" data-en="Open tool →" data-hi="टूल खोलें →">Open tool →</div></article>
+ </div>
+ <section class="workspace" id="workspace">
+  <div class="worktop"><h2 id="workTitle">Tool</h2><button class="close" id="closeBtn" data-en="Close ✕" data-hi="बंद करें ✕">Close ✕</button></div>
+  <div id="counter" class="toolview" hidden><p class="hint" data-en="Type or paste your text below. Counts update automatically." data-hi="नीचे अपना टेक्स्ट लिखें या पेस्ट करें। गिनती अपने-आप अपडेट होगी।">Type or paste your text below. Counts update automatically.</p><textarea id="countText" placeholder="Type or paste text here..."></textarea><div class="stats"><div class="stat"><strong id="words">0</strong><span data-en="Words" data-hi="शब्द">Words</span></div><div class="stat"><strong id="chars">0</strong><span data-en="Characters" data-hi="अक्षर">Characters</span></div><div class="stat"><strong id="sentences">0</strong><span data-en="Sentences" data-hi="वाक्य">Sentences</span></div></div><div class="actions"><button class="primary" id="copyCount" data-en="Copy text" data-hi="टेक्स्ट कॉपी करें">Copy text</button><button class="secondary" id="clearCount" data-en="Clear" data-hi="साफ़ करें">Clear</button></div></div>
+  <div id="case" class="toolview" hidden><p class="hint" data-en="Convert English text to a different letter case." data-hi="English टेक्स्ट के अक्षरों का आकार बदलें।">Convert English text to a different letter case.</p><textarea id="caseText" placeholder="Type or paste text here..."></textarea><div class="actions"><button class="primary" data-case="upper">UPPERCASE</button><button class="secondary" data-case="lower">lowercase</button><button class="secondary" data-case="title">Title Case</button><button class="secondary" id="copyCase" data-en="Copy" data-hi="कॉपी">Copy</button></div></div>
+  <div id="clean" class="toolview" hidden><p class="hint" data-en="Remove repeated spaces or empty lines." data-hi="बार-बार आए स्पेस या खाली लाइनें हटाएँ।">Remove repeated spaces or empty lines.</p><textarea id="cleanText" placeholder="Paste text here..."></textarea><div class="actions"><button class="primary" id="trim" data-en="Fix extra spaces" data-hi="अतिरिक्त स्पेस हटाएँ">Fix extra spaces</button><button class="secondary" id="lines" data-en="Remove blank lines" data-hi="खाली लाइनें हटाएँ">Remove blank lines</button><button class="secondary" id="copyClean" data-en="Copy" data-hi="कॉपी">Copy</button></div></div>
+  <div id="age" class="toolview" hidden><p class="hint" data-en="Choose your date of birth to calculate your age." data-hi="अपनी जन्मतिथि चुनकर उम्र की गणना करें।">Choose your date of birth to calculate your age.</p><label data-en="Date of birth" data-hi="जन्मतिथि">Date of birth</label><input type="date" id="dob"><div class="actions"><button class="primary" id="calcAge" data-en="Calculate age" data-hi="उम्र निकालें">Calculate age</button></div><div class="result" id="ageResult" aria-live="polite"></div></div>
+  <div id="compress" class="toolview" hidden><p class="hint" data-en="Select an image. It is compressed locally in your browser and is not uploaded to this site." data-hi="फोटो चुनें। उसका साइज आपके ब्राउज़र में कम होगा; यह इस वेबसाइट पर अपलोड नहीं होती।">Select an image. It is compressed locally in your browser and is not uploaded to this site.</p><label data-en="Choose image" data-hi="फोटो चुनें">Choose image</label><input type="file" id="imageFile" accept="image/*"><label data-en="Quality" data-hi="क्वालिटी">Quality</label><input type="range" id="quality" min=".3" max=".9" step=".1" value=".7"><div class="actions"><button class="primary" id="compressBtn" data-en="Compress image" data-hi="फोटो कम्प्रेस करें">Compress image</button></div><div id="compressResult" class="result" aria-live="polite"></div><img id="preview" class="preview" hidden alt="Compressed image preview"></div>
+  <div id="qr" class="toolview" hidden><p class="hint" data-en="Enter a website link or short text. QR generation uses an external QR service." data-hi="वेबसाइट लिंक या छोटा टेक्स्ट लिखें। QR बनाने के लिए बाहरी QR सेवा इस्तेमाल होगी।">Enter a website link or short text. QR generation uses an external QR service.</p><label data-en="Link or text" data-hi="लिंक या टेक्स्ट">Link or text</label><input type="text" id="qrText" placeholder="https://example.com"><div class="actions"><button class="primary" id="makeQr" data-en="Generate QR" data-hi="QR बनाएँ">Generate QR</button></div><div id="qrResult" class="result" hidden><img id="qrImage" alt="Generated QR code" style="display:block;max-width:220px;width:100%;margin:auto"><p class="hint" data-en="Long-press the QR image to save it." data-hi="QR इमेज को सेव करने के लिए उस पर देर तक दबाएँ।">Long-press the QR image to save it.</p></div></div>
+ </section>
+ <p class="hint" style="text-align:center;margin-top:22px" data-en="Privacy note: text and image compression tools run in your browser. QR codes are created through an external service." data-hi="गोपनीयता: टेक्स्ट और फोटो कम्प्रेस करने वाले टूल आपके ब्राउज़र में चलते हैं। QR कोड बाहरी सेवा से बनता है।">Privacy note: text and image compression tools run in your browser. QR codes are created through an external service.</p>
 </main>
-<footer>© 2026 FreeTools Hub · Made to make everyday tasks easier</footer>
+<footer><div class="container">© 2026 FreeTools-Hub · <span data-en="Free tools for everyday tasks" data-hi="रोज़मर्रा के काम के लिए मुफ्त टूल्स">Free tools for everyday tasks</span></div></footer>
 <script>
-const $=id=>document.getElementById(id);
-const text=$('text');
-function update(){const v=text.value;const words=v.trim()?v.trim().split(/\s+/u).length:0;$('words').textContent=words;$('chars').textContent=[...v].length;$('sentences').textContent=(v.match(/[.!?।]+/g)||[]).length}
-text.addEventListener('input',update);
-$('copy').onclick=()=>copy(text.value);
-$('clear').onclick=()=>{text.value='';update();text.focus()};
-function copy(v){if(!v){alert('पहले टेक्स्ट लिखें।');return}navigator.clipboard?.writeText(v).then(()=>alert('कॉपी हो गया!')).catch(()=>alert('कॉपी नहीं हो पाया। टेक्स्ट चुनकर कॉपी करें।'))}
-document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tool]').forEach(x=>x.classList.toggle('active',x===b));['counter','case','clean'].forEach(id=>$(id).hidden=id!==b.dataset.tool)});
+const $=id=>document.getElementById(id);let lang='en';
+const titles={counter:['Word & Character Counter','शब्द और अक्षर गिनें'],case:['Case Converter','टेक्स्ट केस बदलें'],clean:['Text Cleaner','टेक्स्ट साफ़ करें'],age:['Age Calculator','उम्र कैलकुलेटर'],compress:['Image Compressor','फोटो का साइज कम करें'],qr:['QR Code Generator','QR कोड बनाएँ']};
+function setLang(){document.documentElement.lang=lang;document.querySelectorAll('[data-en]').forEach(el=>el.textContent=el.dataset[lang]);$('langBtn').textContent=lang==='en'?'हिंदी':'English';$('search').placeholder=lang==='en'?'Search a tool...':'टूल खोजें...';$('countText').placeholder=lang==='en'?'Type or paste text here...':'यहाँ टेक्स्ट लिखें या पेस्ट करें...';$('workTitle').textContent=titles[document.querySelector('.toolview:not([hidden])')?.id||'counter'][lang==='en'?0:1]}
+$('langBtn').onclick=()=>{lang=lang==='en'?'hi':'en';setLang()};
+function openTool(id){document.querySelectorAll('.toolview').forEach(v=>v.hidden=v.id!==id);$('workspace').classList.add('show');$('workTitle').textContent=titles[id][lang==='en'?0:1];$('workspace').scrollIntoView({behavior:'smooth',block:'start'})}
+document.querySelectorAll('[data-open]').forEach(c=>c.onclick=()=>openTool(c.dataset.open));$('closeBtn').onclick=()=>{$('workspace').classList.remove('show')};
+function filterTools(){let q=$('search').value.toLowerCase().trim();document.querySelectorAll('.toolcard').forEach(c=>c.hidden=!!q&&!((c.innerText+' '+c.dataset.key).toLowerCase().includes(q)))}
+$('searchBtn').onclick=filterTools;$('search').addEventListener('input',filterTools);
+function copyText(v){if(!v.trim()){alert(lang==='en'?'Enter some text first.':'पहले कुछ टेक्स्ट लिखें।');return}navigator.clipboard?.writeText(v).then(()=>alert(lang==='en'?'Copied!':'कॉपी हो गया!')).catch(()=>alert(lang==='en'?'Copy not available. Select and copy the text.':'कॉपी नहीं हुआ। टेक्स्ट चुनकर कॉपी करें।'))}
+$('countText').addEventListener('input',()=>{let v=$('countText').value;$('words').textContent=v.trim()?v.trim().split(/\s+/u).length:0;$('chars').textContent=[...v].length;$('sentences').textContent=(v.match(/[.!?।]+/g)||[]).length});
+$('copyCount').onclick=() =>copyText($('countText').value);$('clearCount').onclick=()=>{$('countText').value='';$('countText').dispatchEvent(new Event('input'))};
 document.querySelectorAll('[data-case]').forEach(b=>b.onclick=()=>{let v=$('caseText').value;if(b.dataset.case==='upper')v=v.toUpperCase();if(b.dataset.case==='lower')v=v.toLowerCase();if(b.dataset.case==='title')v=v.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());$('caseText').value=v});
-$('copyCase').onclick=() => copy($('caseText').value);
+$('copyCase').onclick=()=>copyText($('caseText').value);
 $('trim').onclick=()=>{$('cleanText').value=$('cleanText').value.split('\n').map(x=>x.replace(/\s+/g,' ').trim()).join('\n').trim()};
-$('lines').onclick=()=>{$('cleanText').value=$('cleanText').value.split('\n').map(x=>x.trim()).filter(Boolean).join('\n')};
-$('copyClean').onclick=()=>copy($('cleanText').value);
-</script>
-</body></html>
+$('lines').onclick=()=>{$('cleanText').value=$('cleanText').value.split('\n').map(x=>x.trim()).filter(Boolean).join('\n')};$('copyClean').onclick=()=>copyText($('cleanText').value);
+$('calcAge').onclick=()=>{let d=new Date($('dob').value+'T00:00:00'),now=new Date();if(!$('dob').value||d>now){$('ageResult').textContent=lang==='en'?'Please select a valid date in the past.':'कृपया सही पुरानी जन्मतिथि चुनें।';return}let y=now.getFullYear()-d.getFullYear(),m=now.getMonth()-d.getMonth(),day=now.getDate()-d.getDate();if(day<0){m--;day+=new Date(now.getFullYear(),now.getMonth(),0).getDate()}if(m<0){y--;m+=12}$('ageResult').textContent=lang==='en'?`Your age is ${y} years, ${m} months and ${day} days.`:`आपकी उम्र ${y} साल, ${m} महीने और ${day} दिन है।`};
+$('compressBtn').onclick=()=>{let f=$('imageFile').files[0];if(!f){$('compressResult').textContent=lang==='en'?'Choose an image first.':'पहले फोटो चुनें।';return}let img=new Image(),url=URL.createObjectURL(f);img.onload=()=>{let max=1800,scale=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(blob=>{if(!blob){$('compressResult').textContent='Could not compress this image.';return}let a=document.createElement('a'),out=URL.createObjectURL(blob);a.href=out;a.download='compressed-image.jpg';a.click();$('preview').src=out;$('preview').hidden=false;let saved=Math.max(0,Math.round((1-blob.size/f.size)*100));$('compressResult').textContent=lang==='en'?`Original: ${(f.size/1024).toFixed(1)} KB · Compressed: ${(blob.size/1024).toFixed(1)} KB · Size change: ${saved}%`:`पहले: ${(f.size/1024).toFixed(1)} KB · बाद में: ${(blob.size/1024).toFixed(1)} KB · कमी: ${saved}%`;URL.revokeObjectURL(url)},'image/jpeg',Number($('quality').value));};img.onerror=()=>{$('compressResult').textContent=lang==='en'?'Could not read this image.':'यह फोटो पढ़ी नहीं जा सकी।'};img.src=url};
+$('makeQr').onclick=()=>{let v=$('qrText').value.trim();if(!v){$('qrResult').hidden=true;alert(lang==='en'?'Enter a link or text first.':'पहले लिंक या टेक्स्ट लिखें।');return}$('qrImage')
